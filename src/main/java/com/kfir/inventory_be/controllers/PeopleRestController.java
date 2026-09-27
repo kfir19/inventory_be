@@ -5,7 +5,7 @@ import com.kfir.inventory_be.models.Person;
 import com.kfir.inventory_be.models.dto.PersonDTO;
 import com.kfir.inventory_be.services.PeopleService;
 import com.kfir.inventory_be.utils.ObjectMapperUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +16,10 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/people")
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001"})
+@RequiredArgsConstructor
 public class PeopleRestController {
 
-    @Autowired
-    private PeopleService peopleService;
+    private final PeopleService peopleService;
 
     @GetMapping(value = "/")
     public List<PersonDTO> getAllPeople() {
@@ -49,32 +49,19 @@ public class PeopleRestController {
 
     @PostMapping(value = "/save")
     public ResponseEntity<PersonDTO> saveOrUpdatePerson(@RequestBody PersonDTO personDTO) {
-        try {
-            peopleService.saveOrUpdatePerson(ObjectMapperUtils.map(personDTO, Person.class));
-        } catch (Exception e) {
-            return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        return new ResponseEntity(HttpStatus.CREATED);
+        peopleService.saveOrUpdatePerson(ObjectMapperUtils.map(personDTO, Person.class));
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @PostMapping(value = "/saveAll")
     public ResponseEntity<List<PersonDTO>> saveAll(@RequestBody List<PersonDTO> personDTOs) {
-        try {
-            peopleService.saveAll(ObjectMapperUtils.mapAll(personDTOs, Person.class));
-        } catch (Exception e) {
-            return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        return new ResponseEntity(HttpStatus.CREATED);
+        peopleService.saveAll(ObjectMapperUtils.mapAll(personDTOs, Person.class));
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @DeleteMapping(value = "/delete/{personId}")
     public ResponseEntity<PersonDTO> deletePersonById(@PathVariable("personId") UUID personId) {
-        try {
-            peopleService.deleteById(personId);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
+        peopleService.deleteById(personId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 

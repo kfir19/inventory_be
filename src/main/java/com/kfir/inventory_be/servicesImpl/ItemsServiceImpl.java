@@ -5,20 +5,19 @@ import com.kfir.inventory_be.models.ItemType;
 import com.kfir.inventory_be.repositories.ItemsRepository;
 import com.kfir.inventory_be.services.ItemTypesService;
 import com.kfir.inventory_be.services.ItemsService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.*;
 
 @Service
+@RequiredArgsConstructor
 public class ItemsServiceImpl implements ItemsService {
 
-    @Autowired
-    private ItemsRepository repo;
+    private final ItemsRepository repo;
 
-    @Autowired
-    private ItemTypesService itService;
+    private final ItemTypesService itService;
 
 
     @Override
@@ -91,20 +90,14 @@ public class ItemsServiceImpl implements ItemsService {
 
         List<Item> allItems = findAll();
 
-        allItems.stream().forEach(item -> {
+        for (Item item : allItems) {
+            if (item.getType().getTypeId().contains("-")) {
+                continue;
+            }
 
             String itemDisplayName = item.getType().getDisplayName();
-
-            if(item.getType().getTypeId().contains("-")){
-                return;
-            }
-
-            if (categorizedItems.containsKey(item.getType().getDisplayName())) {
-                categorizedItems.get(itemDisplayName).add(item);
-            } else {
-                categorizedItems.put(itemDisplayName,new ArrayList<>(){{add(item);}});
-            }
-        });
+            categorizedItems.computeIfAbsent(itemDisplayName, k -> new ArrayList<>()).add(item);
+        }
 
         return categorizedItems;
     }

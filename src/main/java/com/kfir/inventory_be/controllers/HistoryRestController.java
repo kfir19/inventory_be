@@ -5,7 +5,7 @@ import com.kfir.inventory_be.models.History;
 import com.kfir.inventory_be.models.dto.HistoryDTO;
 import com.kfir.inventory_be.services.HistoryService;
 import com.kfir.inventory_be.utils.ObjectMapperUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,19 +16,15 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/histories")
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001"})
+@RequiredArgsConstructor
 public class HistoryRestController {
 
-    @Autowired
-    private HistoryService historyService;
+    private final HistoryService historyService;
 
     @PostMapping(value = "/saveAll")
     public ResponseEntity<List<HistoryDTO>> saveAll(@RequestBody List<HistoryDTO> historyDTO) {
-        try {
-            historyService.saveAll(ObjectMapperUtils.mapAll(historyDTO, History.class));
-        } catch (Exception e) {
-            return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        return new ResponseEntity(HttpStatus.CREATED);
+        historyService.saveAll(ObjectMapperUtils.mapAll(historyDTO, History.class));
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @GetMapping(value = "/allByItemId/{id}")

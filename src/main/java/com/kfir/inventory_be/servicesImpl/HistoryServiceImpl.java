@@ -6,7 +6,7 @@ import com.kfir.inventory_be.data.HistoryTime;
 import com.kfir.inventory_be.models.History;
 import com.kfir.inventory_be.repositories.HistoryRepository;
 import com.kfir.inventory_be.services.HistoryService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -16,10 +16,10 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class HistoryServiceImpl implements HistoryService {
 
-    @Autowired
-    private HistoryRepository repo;
+    private final HistoryRepository repo;
 
     @Override
     public List<History> getAllByItemId(UUID id) {

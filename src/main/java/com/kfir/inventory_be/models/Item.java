@@ -47,7 +47,7 @@ public class Item {
     }
 
     public boolean checkIfEqual(Item item){
-        return this.serialNumber == item.serialNumber && this.type.getDisplayName().equals(item.type.getDisplayName());
+        return this.serialNumber.equals(item.serialNumber) && this.type.getDisplayName().equals(item.type.getDisplayName());
     }
 
 }

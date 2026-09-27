@@ -3,17 +3,17 @@ package com.kfir.inventory_be.servicesImpl;
 import com.kfir.inventory_be.models.Location;
 import com.kfir.inventory_be.repositories.LocationRepository;
 import com.kfir.inventory_be.services.LocationService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class LocationServiceImpl implements LocationService {
 
-    @Autowired
-    private LocationRepository repo;
+    private final LocationRepository repo;
 
     @Override
     public List<Location> findAll() {

@@ -3,17 +3,17 @@ package com.kfir.inventory_be.servicesImpl;
 import com.kfir.inventory_be.models.Role;
 import com.kfir.inventory_be.repositories.RolesRepository;
 import com.kfir.inventory_be.services.RolesService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class RolesServiceImpl implements RolesService {
 
-    @Autowired
-    private RolesRepository repo;
+    private final RolesRepository repo;
 
     @Override
     public List<Role> findAll() {

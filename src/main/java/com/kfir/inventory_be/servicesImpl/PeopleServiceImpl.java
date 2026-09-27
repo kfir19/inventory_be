@@ -4,28 +4,24 @@ import com.kfir.inventory_be.data.PeopleToItems;
 import com.kfir.inventory_be.data.PersonToItems;
 import com.kfir.inventory_be.models.Item;
 import com.kfir.inventory_be.models.Person;
-import com.kfir.inventory_be.repositories.ItemsRepository;
 import com.kfir.inventory_be.repositories.PeopleRepository;
 import com.kfir.inventory_be.services.ItemsService;
 import com.kfir.inventory_be.services.PeopleService;
-import org.apache.catalina.filters.RemoteIpFilter;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class PeopleServiceImpl implements PeopleService {
 
-    @Autowired
-    private PeopleRepository repo;
+    private final PeopleRepository repo;
 
-    @Autowired
-    private ItemsService itemsService;
+    private final ItemsService itemsService;
 
     @Override
     public List<Person> findAll() {

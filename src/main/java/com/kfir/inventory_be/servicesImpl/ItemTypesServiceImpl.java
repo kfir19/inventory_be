@@ -3,17 +3,17 @@ package com.kfir.inventory_be.servicesImpl;
 import com.kfir.inventory_be.models.ItemType;
 import com.kfir.inventory_be.repositories.ItemTypesRepository;
 import com.kfir.inventory_be.services.ItemTypesService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class ItemTypesServiceImpl implements ItemTypesService {
 
-    @Autowired
-    private ItemTypesRepository repo;
+    private final ItemTypesRepository repo;
 
     @Override
     public List<ItemType> findAll() {
