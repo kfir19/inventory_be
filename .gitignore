@@ -52,3 +52,10 @@ build/
 /node_modules/js-sha1/README.md
 /node_modules/uuid-by-string/README.md
 /node_modules/js-sha1/src/sha1.js
+
+# MemPalace per-project files (issue #185)
+mempalace.yaml
+entities.json
+
+### Playwright MCP snapshots ###
+.playwright-mcp/
