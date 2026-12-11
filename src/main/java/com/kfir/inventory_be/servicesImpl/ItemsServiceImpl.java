@@ -51,6 +51,7 @@ public class ItemsServiceImpl implements ItemsService {
 
     @Override
     public Item saveOrUpdateItem(Item item) {
+        keepNotes(item);
         return repo.save(item);
     }
 
@@ -71,7 +72,22 @@ public class ItemsServiceImpl implements ItemsService {
 
     @Override
     public List<Item> saveAll(List<Item> items) {
+        if (items != null) {
+            items.forEach(this::keepNotes);
+        }
         return repo.saveAll(items);
+    }
+
+    // A save that does not send notes keeps the ones already stored.
+    // An empty list is an explicit clear.
+    private void keepNotes(Item item) {
+        if (item == null || item.getNotes() != null || item.getId() == null) {
+            return;
+        }
+        Item existing = repo.findItemById(item.getId());
+        if (existing != null) {
+            item.setNotes(existing.getNotes());
+        }
     }
 
     @Override

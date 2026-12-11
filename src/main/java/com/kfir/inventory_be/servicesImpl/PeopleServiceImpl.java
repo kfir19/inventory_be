@@ -35,12 +35,25 @@ public class PeopleServiceImpl implements PeopleService {
 
     @Override
     public Person saveOrUpdatePerson(Person person) {
+        keepNotes(person);
         return repo.save(person);
     }
 
     @Override
     public List<Person> saveAll(List<Person> people) {
+        if (people != null) {
+            people.forEach(this::keepNotes);
+        }
         return repo.saveAll(people);
+    }
+
+    // A save that does not send notes keeps the ones already stored.
+    // An empty list is an explicit clear.
+    private void keepNotes(Person person) {
+        if (person == null || person.getNotes() != null || person.getId() == null) {
+            return;
+        }
+        repo.findById(person.getId()).ifPresent(existing -> person.setNotes(existing.getNotes()));
     }
 
     @Override

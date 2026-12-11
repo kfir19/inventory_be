@@ -2,6 +2,9 @@ package com.kfir.inventory_be.models.dto;
 
 import lombok.Data;
 
+import com.kfir.inventory_be.models.Note;
+
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -20,5 +23,6 @@ public class PersonDTO {
     private Set<UUID> linkedItems;
     private Set<UUID> linkedKits;
     private Set<UUID> suggestedItems;
+    private List<Note> notes;
 
 }

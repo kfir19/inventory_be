@@ -26,6 +26,7 @@ public class Item {
     private boolean isTypeKit;
     private boolean isExpired;
     private LocalDate expirationDate;
+    private List<Note> notes;
 
     public Item() {
     }

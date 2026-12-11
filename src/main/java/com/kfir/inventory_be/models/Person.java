@@ -4,6 +4,7 @@ import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -25,6 +26,7 @@ public class Person {
     private Set<UUID> linkedItems;
     private Set<UUID> linkedKits;
     private Set<UUID> suggestedItems;
+    private List<Note> notes;
 
     public Person() { }
 

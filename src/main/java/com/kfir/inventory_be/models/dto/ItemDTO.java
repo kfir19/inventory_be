@@ -3,6 +3,8 @@ package com.kfir.inventory_be.models.dto;
 import com.kfir.inventory_be.models.ItemType;
 import lombok.Data;
 
+import com.kfir.inventory_be.models.Note;
+
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
@@ -23,4 +25,5 @@ public class ItemDTO {
     private boolean isTypeKit;
     private boolean isExpired;
     private LocalDate expirationDate;
+    private List<Note> notes;
 }
