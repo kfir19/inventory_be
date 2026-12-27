@@ -1,8 +1,8 @@
 package com.kfir.inventory_be.repositories;
 
 import com.kfir.inventory_be.models.Item;
-import com.kfir.inventory_be.models.ItemType;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,7 +14,10 @@ public interface ItemsRepository extends MongoRepository<Item, UUID> {
 
     Iterable<Item> findAllById(Iterable<UUID> ids);
 
-    List<Item> getAllItemsByType(ItemType type);
+    // Match on the id only: comparing the whole embedded type misses items saved
+    // before a field was added to ItemType.
+    @Query("{ 'type._id': ?0 }")
+    List<Item> findAllByEmbeddedTypeId(UUID typeId);
 
     Item findItemById(UUID id);
 

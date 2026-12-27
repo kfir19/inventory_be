@@ -43,7 +43,7 @@ public class ItemsServiceImpl implements ItemsService {
         List<Item> foundItems = new ArrayList<>();
 
         for(ItemType type: basicTypes){
-            foundItems.addAll(repo.getAllItemsByType(type));
+            foundItems.addAll(repo.findAllByEmbeddedTypeId(type.getId()));
         }
 
         return foundItems;

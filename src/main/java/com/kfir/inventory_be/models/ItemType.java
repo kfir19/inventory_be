@@ -16,6 +16,7 @@ public class ItemType {
     private String typeId;
     private String displayName;
     private boolean basic;
+    private boolean kit;
 
 
     public ItemType() {
